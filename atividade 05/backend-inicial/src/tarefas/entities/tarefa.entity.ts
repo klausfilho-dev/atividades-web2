@@ -13,4 +13,8 @@ export class Tarefa {
 
   @Column({ default: false })
   concluida: boolean;
+
+  // URL pública do anexo no bucket do Supabase (opcional).
+  @Column({ nullable: true })
+  anexoUrl?: string;
 }

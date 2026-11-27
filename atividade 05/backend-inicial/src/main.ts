@@ -1,3 +1,4 @@
+import 'dotenv/config'; // precisa ser a primeira linha: carrega o .env
 import { NestFactory } from '@nestjs/core';
 import { ValidationPipe } from '@nestjs/common';
 import cookieParser from 'cookie-parser';

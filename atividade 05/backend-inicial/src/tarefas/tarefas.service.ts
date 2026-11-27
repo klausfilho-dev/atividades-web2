@@ -4,12 +4,16 @@ import { Repository } from 'typeorm';
 import { CreateTarefaDto } from './dto/create-tarefa.dto';
 import { UpdateTarefaDto } from './dto/update-tarefa.dto';
 import { Tarefa } from './entities/tarefa.entity';
+import { StorageService } from '../storage/storage.service';
+import { MailService } from '../mail/mail.service';
 
 @Injectable()
 export class TarefasService {
   constructor(
     @InjectRepository(Tarefa)
     private readonly tarefaRepo: Repository<Tarefa>,
+    private readonly storage: StorageService,
+    private readonly mail: MailService,
   ) {}
 
   findAll(): Promise<Tarefa[]> {
@@ -24,9 +28,16 @@ export class TarefasService {
     return tarefa;
   }
 
-  create(dto: CreateTarefaDto): Promise<Tarefa> {
-    const tarefa = this.tarefaRepo.create(dto);
-    return this.tarefaRepo.save(tarefa);
+  async create(dto: CreateTarefaDto, emailUsuario?: string): Promise<Tarefa> {
+    const tarefa = await this.tarefaRepo.save(this.tarefaRepo.create(dto));
+
+    // Dispara o e-mail SEM await: a resposta não espera o envio.
+    if (emailUsuario) {
+      this.mail
+        .tarefaCriada(emailUsuario, tarefa.titulo)
+        .catch((e) => console.error('Falha ao enviar e-mail:', e.message));
+    }
+    return tarefa;
   }
 
   async update(id: number, dto: UpdateTarefaDto): Promise<Tarefa> {
@@ -38,5 +49,12 @@ export class TarefasService {
   async remove(id: number): Promise<void> {
     const tarefa = await this.findOne(id);
     await this.tarefaRepo.remove(tarefa);
+  }
+
+  // Envia o arquivo ao bucket e guarda a URL pública na tarefa.
+  async anexar(id: number, arquivo: Express.Multer.File): Promise<Tarefa> {
+    const tarefa = await this.findOne(id);
+    tarefa.anexoUrl = await this.storage.enviar(arquivo);
+    return this.tarefaRepo.save(tarefa);
   }
 }
