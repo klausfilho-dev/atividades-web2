@@ -32,11 +32,11 @@ COMO EXECUTAR
 
 CONFIGURAÇÃO
 O backend usa por padrão os dados do docker-compose: host localhost, porta 5432,
-usuário postgres, senha postgres e banco todo. O arquivo .env.example documenta
-as variáveis. Se desejar usar variáveis próprias, copie-o para .env e configure-as
-no ambiente antes de iniciar a aplicação (o arquivo .env é carregado automaticamente pelo dotenv).
-JWT_SECRET pode ser definido no ambiente. O valor padrão 'segredo-da-aula' é
-apenas para desenvolvimento/atividade, nunca para produção.
+usuário postgres, senha postgres e banco todo. Para usar outros valores, crie um
+arquivo .env na pasta backend (ele é carregado pelo dotenv e fica fora do Git)
+com as variáveis DB_HOST, DB_PORT, DB_USER, DB_PASS, DB_NAME e JWT_SECRET.
+O valor padrão de JWT_SECRET ('segredo-da-aula') é apenas para
+desenvolvimento/atividade, nunca para produção.
 
 ENDPOINTS DE AUTENTICAÇÃO
 POST /api/auth/register  body: { "email": "aluno@exemplo.com", "senha": "123456" }
@@ -66,10 +66,9 @@ TESTE NO POSTMAN
    e cadastro repetido (409).
 
 INTEGRAÇÃO COM O FRONTEND
-O ZIP recebido contém o backend e o docker-compose, mas não contém a pasta/código
-frontend. Para o navegador manter o cookie, as chamadas do frontend precisam usar
-credentials: 'include' (fetch) ou withCredentials: true (Axios). A interface deve
-chamar /api/auth/register, /api/auth/login e /api/auth/logout; para verificar a
-sessão, chamar /api/auth/me. A configuração do proxy do frontend também deve
-encaminhar /api para http://localhost:3000. A integração no código React depende
-dos arquivos do frontend, que não vieram neste ZIP.
+O frontend React está na pasta ../frontend (veja o README-ATIVIDADE-04.txt na
+pasta atividade04_integrada). Ele chama /api/auth/register, /api/auth/login,
+/api/auth/logout e /api/auth/me usando fetch com credentials: 'include', para
+que o navegador envie e receba o cookie httpOnly. Em desenvolvimento, o Vite
+encaminha /api para http://localhost:3000; no container, o Nginx faz o mesmo
+via host.docker.internal.

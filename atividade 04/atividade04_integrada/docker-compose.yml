@@ -1,7 +1,7 @@
 # Sobe APENAS o frontend (React) em container.
 #
 # O BACKEND (NestJS) roda localmente na sua máquina (fora do Docker):
-#     cd backend-inicial && npm install && npm run start:dev   # porta 3000
+#     cd backend && npm install && npm run start:dev   # porta 3000
 #
 # O container do frontend serve a interface e encaminha /api para o seu
 # backend local através de host.docker.internal:3000 (veja frontend/nginx.conf).
