@@ -66,8 +66,8 @@ TESTE NO POSTMAN
    e cadastro repetido (409).
 
 INTEGRAÇÃO COM O FRONTEND
-O frontend React está na pasta ../frontend (veja o README-ATIVIDADE-04.txt na
-pasta atividade04_integrada). Ele chama /api/auth/register, /api/auth/login,
+O frontend React está na pasta ../frontend. Ele chama /api/auth/register,
+/api/auth/login,
 /api/auth/logout e /api/auth/me usando fetch com credentials: 'include', para
 que o navegador envie e receba o cookie httpOnly. Em desenvolvimento, o Vite
 encaminha /api para http://localhost:3000; no container, o Nginx faz o mesmo
